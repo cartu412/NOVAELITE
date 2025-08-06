@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Jogo da Memória - Frutas</title>
+    <style>
+        
+
+
+body {
+  background-image: url('../img/fundos/fundo-jogos.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #f0f0f0;
+}
+
+
+
+    </style>
+    
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+        .game-area {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .top-bar {
+            text-align: center;
+            color: white;
+            margin-bottom: 15px;
+        }
+        .fase-select {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body style="background-image: url('../img/fundos/memoria.jpg'); background-size: cover; background-position: center;">
+    <div class="container">
+        <div class="top-bar">
+            <h2>Bem-vindo, <span id="playerName">Jogador</span>!</h2>
+            <p>Fase: <span id="faseAtual">1</span> | Pontuação: <span id="pontuacao">0</span></p>
+            <label for="fase">Escolher fase: </label>
+            <select id="fase" class="fase-select"></select>
+        </div>
+        <div class="game-area" id="gameBoard"></div>
+    </div>
+    <script src="../js/memoria.js"></script>
+
+<script>
+  // Proteção: se não estiver logado, volta pro login
+  if (!localStorage.getItem('nome')) {
+    window.location.href = 'login.html';
+  }
+
+  // Carregamento animado
+  document.body.style.display = 'none';
+  const loader = document.createElement('div');
+  loader.id = 'loader';
+  loader.style.position = 'fixed';
+  loader.style.top = '0';
+  loader.style.left = '0';
+  loader.style.width = '100%';
+  loader.style.height = '100%';
+  loader.style.backgroundColor = 'white';
+  loader.style.display = 'flex';
+  loader.style.alignItems = 'center';
+  loader.style.justifyContent = 'center';
+  loader.style.zIndex = '9999';
+  loader.innerHTML = '<div style="border: 8px solid #ccc; border-top: 8px solid #4CAF50; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite;"></div>';
+  document.body.parentElement.appendChild(loader);
+
+  setTimeout(() => {
+    loader.remove();
+    document.body.style.display = '';
+  }, 1500);
+
+</script>
+<style>
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
+
+</body>
+</html>

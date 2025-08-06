@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Mini Jogos Educativos</title>
+    <style>
+        body {
+            background-image: url('../img/fundo-educacao.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
+    
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body style="background-image: url('img/fundos/menu-educacao.jpg'); background-size: cover; background-position: center;">
+
+<style>
+body {
+  animation: fadein 1s ease-in-out;
+}
+@keyframes fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+</style>
+
+    <div class="container">
+        <h1>Mini Jogos Educativos</h1>
+        <p class="sub">Aprenda brincando com lógica, leitura e memória!</p>
+        <div class="buttons">
+            <a href="jogos/memoria.html" class="btn">Jogo da Memória</a>
+            <a href="jogos/logica.html" class="btn">Jogo de Lógica</a>
+            <a href="jogos/leitura.html" class="btn">Jogo de Leitura</a>
+        </div>
+    </div>
+
+<script>
+  // Proteção: se não estiver logado, volta pro login
+  if (!localStorage.getItem('nome')) {
+    window.location.href = 'login.html';
+  }
+
+  // Carregamento animado
+  document.body.style.display = 'none';
+  const loader = document.createElement('div');
+  loader.id = 'loader';
+  loader.style.position = 'fixed';
+  loader.style.top = '0';
+  loader.style.left = '0';
+  loader.style.width = '100%';
+  loader.style.height = '100%';
+  loader.style.backgroundColor = 'white';
+  loader.style.display = 'flex';
+  loader.style.alignItems = 'center';
+  loader.style.justifyContent = 'center';
+  loader.style.zIndex = '9999';
+  loader.innerHTML = '<div style="border: 8px solid #ccc; border-top: 8px solid #4CAF50; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite;"></div>';
+  document.body.parentElement.appendChild(loader);
+
+  setTimeout(() => {
+    loader.remove();
+    document.body.style.display = '';
+  }, 1500);
+
+</script>
+<style>
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
+
+</body>
+</html>

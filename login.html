@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Mini Jogos Educativos</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      background-image: url('img/fundos/menu-educacao.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      animation: fadein 1s ease-in-out;
+    }
+    @keyframes fadein {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .login-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    input {
+      margin: 10px;
+      padding: 10px;
+      width: 90%;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Bem-vindo!</h2>
+    <input type="text" id="nome" placeholder="Digite seu nome"><br>
+    <input type="email" id="email" placeholder="Digite seu e-mail"><br>
+    <button onclick="fazerLogin()">Entrar</button>
+  </div>
+  <script>
+    if (localStorage.getItem('nome')) {
+      window.location.href = 'index.html';
+    }
+    function fazerLogin() {
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (nome && email) {
+        localStorage.setItem('nome', nome);
+        localStorage.setItem('email', email);
+        window.location.href = 'index.html';
+      } else {
+        alert("Preencha todos os campos!");
+      }
+    }
+  </script>
+</body>
+</html>
